@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+  <circle cx="32" cy="32" r="28" stroke="#0284C7" stroke-width="3.5"/>
+  <path d="M15 31L32 17L49 31" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 20V25" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M27.5 24.5L22 35.5H28L26 46.5L35.5 33.5H29.5L27.5 24.5Z" fill="#F59E0B"/>
+  <path d="M40.5 28.5C40.5 28.5 35.5 34.8 35.5 38.5C35.5 41.2614 37.7386 43.5 40.5 43.5C43.2614 43.5 45.5 41.2614 45.5 38.5C45.5 34.8 40.5 28.5 40.5 28.5Z" fill="#0284C7"/>
+  <text x="74" y="36" fill="#0F172A" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="28" letter-spacing="1">LORGAS</text>
+  <text x="75" y="51" fill="#334155" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="9.5" letter-spacing="1.4">ELECTRICIDAD Y GASFITERÍA</text>
+</svg>
