@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es-CL" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propuesta de Identidad Visual y Manual Gráfico — LORGAS (lorgas.cl)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lorgas: {
+              navy: '#0F172A',
+              slate: '#334155',
+              water: '#0284C7',
+              energy: '#F59E0B',
+              light: '#F8FAFC',
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; color: #0F172A; background-color: #F1F5F9; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Montserrat', sans-serif; }
+    .grid-blueprint {
+      background-size: 16px 16px;
+      background-image:
+        linear-gradient(to right, rgba(2, 132, 199, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.14) 1px, transparent 1px);
+    }
+    .pattern-circuit {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .page-card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- BARRA DE NAVEGACIÓN DE REVISIÓN (PARA EVALUACIÓN DEL CLIENTE) -->
+  <nav class="no-print sticky top-0 z-50 bg-lorgas-navy/95 backdrop-blur text-white border-b border-slate-800 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-lorgas-energy text-lorgas-navy font-heading font-extrabold text-xs px-2.5 py-1 rounded">PROPUESTA DE IDENTIDAD</span>
+        <span class="font-heading font-bold text-sm tracking-wide">LORGAS · lorgas.cl</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs text-slate-300">
+        <a href="#sec-logos" class="hover:text-white">01. Logotipos</a>
+        <a href="#sec-construccion" class="hover:text-white">02. Construcción &amp; Escala</a>
+        <a href="#sec-tipografia" class="hover:text-white">03. Tipografía</a>
+        <a href="#sec-colores" class="hover:text-white">04. Paleta</a>
+        <a href="#sec-usos" class="hover:text-white">05. Normativa de Uso</a>
+        <a href="#sec-aplicaciones" class="hover:text-white">06. Aplicaciones &amp; Entregables</a>
+        <button onclick="window.print()" class="bg-lorgas-water hover:bg-sky-500 text-white font-semibold px-3 py-1.5 rounded cursor-pointer">
+          Imprimir / Guardar PDF
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PORTADA DE LA PROPUESTA DE IDENTIDAD VISUAL -->
+  <header class="bg-lorgas-navy pattern-circuit text-white py-14 px-6 border-b-4 border-lorgas-energy">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+      <div class="space-y-3">
+        <p class="text-xs font-heading font-bold uppercase tracking-widest text-lorgas-energy">Documento de Evaluación de Marca · Directorio 02_identidad_visual_y_activos</p>
+        <h1 class="font-heading font-extrabold text-3xl sm:text-5xl tracking-tight">Manual de Identidad Visual &amp; Guía Gráfica</h1>
+        <p class="text-slate-300 text-base max-w-2xl">
+          Propuesta integral de sistema gráfico para <strong>LORGAS</strong> (Instalación, mantención y obras de electricidad y gasfitería para hogares, comercios y empresas).
+        </p>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4 text-xs space-y-1 shrink-0">
+        <div><span class="text-slate-400">Cliente:</span> <strong>LORGAS (lorgas.cl)</strong></div>
+        <div><span class="text-slate-400">Versión Propuesta:</span> <strong>v1.0 — Evaluación</strong></div>
+        <div><span class="text-slate-400">Contacto Técnico:</span> <strong>+56 9 2084 9193</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- 01. SISTEMA DE LOGOTIPO (PRINCIPAL, SECUNDARIO, SÍMBOLO, POSITIVA Y NEGATIVA) -->
+    <section id="sec-logos" class="page-card bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-heading font-bold uppercase tracking-widest text-lorgas-water">01 · Arquitectura de Marca</span>
+        <h2 class="font-heading font-extrabold text-2xl text-lorgas-navy mt-1">Logotipo Principal, Secundario, Pictograma y Versiones</h2>
+        <p class="text-sm text-lorgas-slate mt-1">Sistema modular diseñado para máxima legibilidad en uniformes, vehículos, facturas DTE, papelería y cabecera web.</p>
+      </div>
+
+      <!-- Grid Principal / Secundario / Símbolo -->
+      <div class="grid md:grid-cols-12 gap-6">
+        <!-- Principal Horizontal -->
+        <div class="md:col-span-6 border border-slate-200 rounded-xl p-6 flex flex-col justify-between bg-lorgas-light">
+          <span class="text-[11px] font-heading font-bold uppercase tracking-wider text-slate-500">A. Logotipo Principal (Horizontal)</span>
+          <div class="py-10 flex items-center justify-center">
+            <div class="flex items-center gap-4">
+              <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="29" stroke="#0284C7" stroke-width="3.5"/>
+                <path d="M15 31L32 17L49 31" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M43 20V25" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M27.5 24.5L22 35.5H28L26 46.5L35.5 33.5H29.5L27.5 24.5Z" fill="#F59E0B"/>
+                <path d="M40.5 28.5C40.5 28.5 35.5 34.8 35.5 38.5C35.5 41.2614 37.7386 43.5 40.5 43.5C43.2614 43.5 45.5 41.2614 45.5 38.5C45.5 34.8 40.5 28.5 40.5 28.5Z" fill="#0284C7"/>
+              </svg>
+              <div>
+                <div class="font-heading font-extrabold text-3xl tracking-wide text-lorgas-navy leading-none">LORGAS</div>
+                <div class="font-heading font-semibold text-[11px] tracking-widest text-lorgas-slate uppercase mt-1.5">Electricidad y Gasfitería</div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600">Uso prioritario: cabecera web (`lorgas.cl`), cotizaciones, facturas y firma de correo.</p>
+        </div>
+
+        <!-- Secundario Vertical -->
+        <div class="md:col-span-3 border border-slate-200 rounded-xl p-6 flex flex-col justify-between bg-lorgas-light">
+          <span class="text-[11px] font-heading font-bold uppercase tracking-wider text-slate-500">B. Logotipo Secundario</span>
+          <div class="py-8 flex flex-col items-center justify-center text-center">
+            <svg class="w-16 h-16 mb-3" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="29" stroke="#0284C7" stroke-width="3.5"/>
+              <path d="M15 31L32 17L49 31" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M43 20V25" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M27.5 24.5L22 35.5H28L26 46.5L35.5 33.5H29.5L27.5 24.5Z" fill="#F59E0B"/>
+              <path d="M40.5 28.5C40.5 28.5 35.5 34.8 35.5 38.5C35.5 41.2614 37.7386 43.5 40.5 43.5C43.2614 43.5 45.5 41.2614 45.5 38.5C45.5 34.8 40.5 28.5 40.5 28.5Z" fill="#0284C7"/>
+            </svg>
+            <div class="font-heading font-extrabold text-xl tracking-wide text-lorgas-navy leading-none">LORGAS</div>
+            <div class="font-heading font-semibold text-[9px] tracking-widest text-lorgas-slate uppercase mt-1">Electricidad y Gasfitería</div>
+          </div>
+          <p class="text-xs text-slate-600">Uso en formatos cuadrados, credenciales y membretes centrados.</p>
+        </div>
+
+        <!-- Símbolo / Pictograma -->
+        <div class="md:col-span-3 border border-slate-200 rounded-xl p-6 flex flex-col justify-between bg-lorgas-light">
+          <span class="text-[11px] font-heading font-bold uppercase tracking-wider text-slate-500">C. Símbolo / Pictograma</span>
+          <div class="py-8 flex items-center justify-center">
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="29" stroke="#0284C7" stroke-width="3.5"/>
+              <path d="M15 31L32 17L49 31" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M43 20V25" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M27.5 24.5L22 35.5H28L26 46.5L35.5 33.5H29.5L27.5 24.5Z" fill="#F59E0B"/>
+              <path d="M40.5 28.5C40.5 28.5 35.5 34.8 35.5 38.5C35.5 41.2614 37.7386 43.5 40.5 43.5C43.2614 43.5 45.5 41.2614 45.5 38.5C45.5 34.8 40.5 28.5 40.5 28.5Z" fill="#0284C7"/>
+            </svg>
+          </div>
+          <p class="text-xs text-slate-600">Uso aislado: Favicon web, avatar WhatsApp Business y bordado de bolsillo.</p>
+        </div>
+      </div>
+
+      <!-- Versiones Positiva, Negativa y Monocromática -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="border border-slate-200 rounded-xl p-6 bg-white">
+          <span class="text-[11px] font-heading font-bold uppercase text-slate-500 block mb-4">Versión Positiva (Sobre Fondo Claro)</span>
+          <div class="flex items-center justify-center py-6">
+            <div class="flex items-center gap-3">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="29" stroke="#0284C7" stroke-width="3.5"/>
+                <path d="M15 31L32 17L49 31" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M27.5 24.5L22 35.5H28L26 46.5L35.5 33.5H29.5L27.5 24.5Z" fill="#F59E0B"/>
+                <path d="M40.5 28.5C40.5 28.5 35.5 34.8 35.5 38.5C35.5 41.2614 37.7386 43.5 40.5 43.5C43.2614 43.5 45.5 41.2614 45.5 38.5C45.5 34.8 40.5 28.5 40.5 28.5Z" fill="#0284C7"/>
+              </svg>
+              <div>
+                <div class="font-heading font-extrabold text-xl text-lorgas-navy leading-none">LORGAS</div>
+                <div class="font-heading font-semibold text-[8px] tracking-widest text-lorgas-slate uppercase mt-1">Electricidad y Gasfitería</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border border-slate-800 rounded-xl p-6 bg-lorgas-navy text-white">
+          <span class="text-[11px] font-heading font-bold uppercase text-slate-400 block mb-4">Versión Negativa (Sobre Fondo Oscuro)</span>
+          <div class="flex items-center justify-center py-6">
+            <div class="flex items-center gap-3">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="29" stroke="#38BDF8" stroke-width="3.5"/>
+                <path d="M15 31L32 17L49 31" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M27.5 24.5L22 35.5H28L26 46.5L35.5 33.5H29.5L27.5 24.5Z" fill="#F59E0B"/>
+                <path d="M40.5 28.5C40.5 28.5 35.5 34.8 35.5 38.5C35.5 41.2614 37.7386 43.5 40.5 43.5C43.2614 43.5 45.5 41.2614 45.5 38.5C45.5 34.8 40.5 28.5 40.5 28.5Z" fill="#38BDF8"/>
+              </svg>
+              <div>
+                <div class="font-heading font-extrabold text-xl text-white leading-none">LORGAS</div>
+                <div class="font-heading font-semibold text-[8px] tracking-widest text-slate-300 uppercase mt-1">Electricidad y Gasfitería</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-6 bg-slate-100">
+          <span class="text-[11px] font-heading font-bold uppercase text-slate-500 block mb-4">Versión Monocromática (1 Tinta / Sellos)</span>
+          <div class="flex items-center justify-center py-6">
+            <div class="flex items-center gap-3">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="29" stroke="#0F172A" stroke-width="3.5"/>
+                <path d="M15 31L32 17L49 31" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M27.5 24.5L22 35.5H28L26 46.5L35.5 33.5H29.5L27.5 24.5Z" fill="#0F172A"/>
+                <path d="M40.5 28.5C40.5 28.5 35.5 34.8 35.5 38.5C35.5 41.2614 37.7386 43.5 40.5 43.5C43.2614 43.5 45.5 41.2614 45.5 38.5C45.5 34.8 40.5 28.5 40.5 28.5Z" fill="#0F172A"/>
+              </svg>
+              <div>
+                <div class="font-heading font-extrabold text-xl text-lorgas-navy leading-none">LORGAS</div>
+                <div class="font-heading font-semibold text-[8px] tracking-widest text-lorgas-navy uppercase mt-1">Electricidad y Gasfitería</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. CONSTRUCCIÓN, PROPORCIONES, ESPACIO DE SEGURIDAD Y TAMAÑO MÍNIMO -->
+    <section id="sec-construccion" class="page-card bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-heading font-bold uppercase tracking-widest text-lorgas-water">02 · Geometría y Escala</span>
+        <h2 class="font-heading font-extrabold text-2xl text-lorgas-navy mt-1">Construcción, Área de Seguridad y Tamaño Mínimo</h2>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <!-- Diagrama de retícula y área de reserva 1X -->
+        <div class="md:col-span-7 grid-blueprint border border-sky-200 rounded-xl p-8 flex items-center justify-center">
+          <div class="relative border-2 border-dashed border-lorgas-energy p-7 bg-white/90">
+            <span class="absolute -top-3 left-2 bg-lorgas-energy text-lorgas-navy font-heading font-bold text-[10px] px-1.5 rounded">Margen Reserva = 1X (Altura letra O)</span>
+            <span class="absolute top-1 left-2 text-[10px] font-bold text-lorgas-water">X</span>
+            <span class="absolute bottom-1 right-2 text-[10px] font-bold text-lorgas-water">X</span>
+            <div class="flex items-center gap-3">
+              <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="29" stroke="#0284C7" stroke-width="3.5"/>
+                <path d="M15 31L32 17L49 31" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M27.5 24.5L22 35.5H28L26 46.5L35.5 33.5H29.5L27.5 24.5Z" fill="#F59E0B"/>
+                <path d="M40.5 28.5C40.5 28.5 35.5 34.8 35.5 38.5C35.5 41.2614 37.7386 43.5 40.5 43.5C43.2614 43.5 45.5 41.2614 45.5 38.5C45.5 34.8 40.5 28.5 40.5 28.5Z" fill="#0284C7"/>
+              </svg>
+              <div>
+                <div class="font-heading font-extrabold text-2xl text-lorgas-navy leading-none">LORGAS</div>
+                <div class="font-heading font-semibold text-[9px] tracking-widest text-lorgas-slate uppercase mt-1">Electricidad y Gasfitería</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Especificaciones técnicas -->
+        <div class="md:col-span-5 space-y-4 text-sm text-lorgas-slate">
+          <div class="p-4 rounded-xl bg-lorgas-light border border-slate-200">
+            <h3 class="font-heading font-bold text-lorgas-navy text-sm">Proporción y Espacio de Seguridad (`1X`)</h3>
+            <p class="text-xs mt-1 leading-relaxed">La unidad de medida <strong>X</strong> equivale a la altura de la letra <strong>O</strong> del wordmark LORGAS. Debe respetarse un margen libre mínimo de <strong>1X</strong> alrededor de los cuatro lados sin textos ni bordes invasivos.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-lorgas-light border border-slate-200">
+            <h3 class="font-heading font-bold text-lorgas-navy text-sm">Tamaño Mínimo de Reproducción</h3>
+            <ul class="text-xs mt-1.5 space-y-1">
+              <li>• <strong>Impresión (tarjetas, facturas, timbres):</strong> 24 mm de ancho mínimo.</li>
+              <li>• <strong>Digital / Web (cabecera móvil y escritorio):</strong> 120 px de ancho mínimo.</li>
+              <li>• <strong>Pictograma aislado (Favicon / App):</strong> 16 px × 16 px mínimo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. SISTEMA TIPOGRÁFICO Y RECOMENDACIONES -->
+    <section id="sec-tipografia" class="page-card bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-heading font-bold uppercase tracking-widest text-lorgas-water">03 · Sistema Tipográfico</span>
+        <h2 class="font-heading font-extrabold text-2xl text-lorgas-navy mt-1">Tipografía Principal, Secundaria y Reglas de Uso</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-xl border border-slate-200 bg-lorgas-light">
+          <span class="text-xs font-heading font-bold text-lorgas-water uppercase">Tipografía Principal (Titulares y Marca)</span>
+          <div class="font-heading font-extrabold text-3xl text-lorgas-navy mt-2">Montserrat</div>
+          <p class="text-xs text-slate-500 mt-1">Pesos autorizados: SemiBold (600) · Bold (700) · ExtraBold (800)</p>
+          <p class="font-heading font-bold text-sm text-lorgas-slate mt-4 tracking-wide">
+            ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br/>abcdefghijklmnñopqrstuvwxyz 0123456789
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-slate-200 bg-lorgas-light">
+          <span class="text-xs font-heading font-bold text-lorgas-water uppercase">Tipografía Secundaria (Párrafos, Web y Cotizaciones)</span>
+          <div class="font-body font-semibold text-3xl text-lorgas-navy mt-2">Inter</div>
+          <p class="text-xs text-slate-500 mt-1">Pesos autorizados: Regular (400) · Medium (500) · SemiBold (600)</p>
+          <p class="font-body text-sm text-lorgas-slate mt-4">
+            ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br/>abcdefghijklmnñopqrstuvwxyz 0123456789
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Recomendaciones Tipográficas -->
+      <div class="grid sm:grid-cols-3 gap-4 pt-2">
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+          <strong class="block font-heading text-xs text-lorgas-navy uppercase mb-1">1. Jerarquía y Contraste</strong>
+          <p class="text-xs text-slate-700">Usar <strong>Montserrat Bold</strong> solo en titulares y botones de llamada a la acción, manteniendo títulos concisos de máximo 6 a 8 palabras.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+          <strong class="block font-heading text-xs text-lorgas-navy uppercase mb-1">2. Legibilidad en Terreno y Web</strong>
+          <p class="text-xs text-slate-700">Usar <strong>Inter Regular</strong> en cuerpos de texto y presupuestos a mínimo 15 px en pantalla (interlineado 1.5) y 10 pt en documentos impresos.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+          <strong class="block font-heading text-xs text-lorgas-navy uppercase mb-1">3. Prohibiciones Tipográficas</strong>
+          <p class="text-xs text-slate-700">Nunca deformar, condensar, aplicar contornos (<em>stroke</em>), sombras paralelas ni sustituir por fuentes decorativas o manuscritas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. PALETA DE COLORES Y ELEMENTOS GRÁFICOS -->
+    <section id="sec-colores" class="page-card bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-heading font-bold uppercase tracking-widest text-lorgas-water">04 · Cromática y Recursos Visuales</span>
+        <h2 class="font-heading font-extrabold text-2xl text-lorgas-navy mt-1">Paleta de Colores Oficial, Patrones e Ilustraciones</h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+        <div class="rounded-xl overflow-hidden border border-slate-200">
+          <div class="h-24 bg-[#0F172A]"></div>
+          <div class="p-3 text-xs">
+            <strong class="block font-heading text-lorgas-navy">Azul Noche</strong>
+            <span class="text-slate-500 block">HEX: #0F172A</span>
+            <span class="text-slate-400 text-[11px]">RGB: 15, 23, 42</span>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden border border-slate-200">
+          <div class="h-24 bg-[#0284C7]"></div>
+          <div class="p-3 text-xs">
+            <strong class="block font-heading text-lorgas-navy">Azul Agua</strong>
+            <span class="text-slate-500 block">HEX: #0284C7</span>
+            <span class="text-slate-400 text-[11px]">RGB: 2, 132, 199</span>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden border border-slate-200">
+          <div class="h-24 bg-[#F59E0B]"></div>
+          <div class="p-3 text-xs">
+            <strong class="block font-heading text-lorgas-navy">Ámbar Energía</strong>
+            <span class="text-slate-500 block">HEX: #F59E0B</span>
+            <span class="text-slate-400 text-[11px]">RGB: 245, 158, 11</span>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden border border-slate-200">
+          <div class="h-24 bg-[#334155]"></div>
+          <div class="p-3 text-xs">
+            <strong class="block font-heading text-lorgas-navy">Gris Pizarra</strong>
+            <span class="text-slate-500 block">HEX: #334155</span>
+            <span class="text-slate-400 text-[11px]">RGB: 51, 65, 85</span>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden border border-slate-200">
+          <div class="h-24 bg-[#F8FAFC] border-b border-slate-200"></div>
+          <div class="p-3 text-xs">
+            <strong class="block font-heading text-lorgas-navy">Blanco Humo</strong>
+            <span class="text-slate-500 block">HEX: #F8FAFC</span>
+            <span class="text-slate-400 text-[11px]">RGB: 248, 250, 252</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patrones e Ilustraciones -->
+      <div class="grid md:grid-cols-2 gap-6 pt-2">
+        <div class="rounded-xl p-6 bg-lorgas-navy pattern-circuit text-white border border-slate-800">
+          <span class="text-[11px] font-heading font-bold uppercase text-lorgas-energy">Patrón Gráfico Institucional</span>
+          <h3 class="font-heading font-bold text-base mt-1">Retícula Ortogonal Técnica (6% opacidad)</h3>
+          <p class="text-xs text-slate-300 mt-1">Inspirada en planos eléctricos e hidráulicos. Se utiliza como textura de fondo en portadas, banners web y reverso de tarjetas de presentación.</p>
+        </div>
+        <div class="rounded-xl p-6 bg-lorgas-light border border-slate-200 flex items-center gap-5">
+          <div class="flex gap-3 shrink-0">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-lorgas-energy flex items-center justify-center font-bold">⚡</div>
+            <div class="w-12 h-12 rounded-xl bg-sky-100 text-lorgas-water flex items-center justify-center font-bold">💧</div>
+            <div class="w-12 h-12 rounded-xl bg-slate-200 text-lorgas-navy flex items-center justify-center font-bold">🏠</div>
+          </div>
+          <div>
+            <span class="text-[11px] font-heading font-bold uppercase text-lorgas-water">Sistema de Iconografía</span>
+            <h3 class="font-heading font-bold text-base text-lorgas-navy mt-0.5">Iconos Geométricos de Trazo Uniforme</h3>
+            <p class="text-xs text-slate-600 mt-1">Contenedores cuadrados con bordes redondeados (`12 px`) y fondos suaves en tonos ámbar (electricidad) y celeste (gasfitería).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. USOS CORRECTOS / INCORRECTOS Y SOBRE IMÁGENES -->
+    <section id="sec-usos" class="page-card bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-heading font-bold uppercase tracking-widest text-lorgas-water">05 · Normativa de Aplicación</span>
+        <h2 class="font-heading font-extrabold text-2xl text-lorgas-navy mt-1">Usos Correctos, Incorrectos y Sobre Fotografías</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 text-xs">
+        <div class="p-5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <strong class="font-heading text-sm text-emerald-900 block">✓ Usos Correctos</strong>
+          <ul class="space-y-1.5 text-emerald-950">
+            <li>• Escalar siempre de manera proporcional manteniendo la relación ancho/alto.</li>
+            <li>• Utilizar versión positiva sobre fondos blancos o grises muy claros (`#F8FAFC`).</li>
+            <li>• Utilizar versión negativa (texto blanco) sobre fondos oscuros (`#0F172A`).</li>
+            <li>• Sobre fotografías reales de obra o terreno, aplicar un filtro oscuro (`#0F172A` al 75%) o colocar el logotipo dentro de una pastilla blanca sólida.</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2">
+          <strong class="font-heading text-sm text-rose-900 block">✕ Usos Incorrectos (Prohibidos)</strong>
+          <ul class="space-y-1.5 text-rose-950">
+            <li>• Estirar, aplastar o rotar el logotipo o el isotipo de forma independiente.</li>
+            <li>• Alterar los colores oficiales por tonos neón o degradados no autorizados.</li>
+            <li>• Aplicar sombras paralelas, brillos 3D o bordes externos alrededor de las letras.</li>
+            <li>• Colocar el logotipo con letras oscuras directamente sobre fotografías sin contraste suficiente.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ejemplo visual sobre imagen clara vs oscura -->
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="rounded-xl p-6 bg-gradient-to-r from-slate-100 to-sky-100 border border-slate-200 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-heading font-bold uppercase text-slate-600">Sobre Imagen / Fondo Claro</span>
+            <p class="text-xs text-slate-600 mt-1">Usar siempre versión positiva (`#0F172A`).</p>
+          </div>
+          <span class="font-heading font-extrabold text-lg text-lorgas-navy bg-white/90 px-4 py-2 rounded-lg shadow-xs">LORGAS</span>
+        </div>
+        <div class="rounded-xl p-6 bg-gradient-to-r from-slate-900 to-sky-950 text-white flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-heading font-bold uppercase text-brand-energy">Sobre Imagen / Fondo Oscuro</span>
+            <p class="text-xs text-slate-300 mt-1">Overlay `#0F172A` (75%) + versión negativa.</p>
+          </div>
+          <span class="font-heading font-extrabold text-lg text-white border border-white/20 px-4 py-2 rounded-lg">LORGAS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. GUÍA RÁPIDA, FIRMA DE CORREO, PORTADA FACEBOOK Y PAQUETE DE ENTREGABLES -->
+    <section id="sec-aplicaciones" class="page-card bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-heading font-bold uppercase tracking-widest text-lorgas-water">06 · Aplicaciones y Entregables</span>
+        <h2 class="font-heading font-extrabold text-2xl text-lorgas-navy mt-1">Guía Rápida, Firma de Correo, Portada Facebook y Archivos</h2>
+      </div>
+
+      <!-- Vista previa Portada Facebook (820 x 312 px proporción) -->
+      <div>
+        <span class="text-xs font-heading font-bold uppercase text-slate-500 block mb-2">Vista Previa · Portada Corporativa Facebook (`820 × 312 px`)</span>
+        <div class="rounded-xl bg-lorgas-navy pattern-circuit text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 border border-slate-800">
+          <div class="flex items-center gap-4">
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="29" stroke="#38BDF8" stroke-width="3.5"/>
+              <path d="M15 31L32 17L49 31" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M27.5 24.5L22 35.5H28L26 46.5L35.5 33.5H29.5L27.5 24.5Z" fill="#F59E0B"/>
+              <path d="M40.5 28.5C40.5 28.5 35.5 34.8 35.5 38.5C35.5 41.2614 37.7386 43.5 40.5 43.5C43.2614 43.5 45.5 41.2614 45.5 38.5C45.5 34.8 40.5 28.5 40.5 28.5Z" fill="#38BDF8"/>
+            </svg>
+            <div>
+              <div class="font-heading font-extrabold text-3xl tracking-wide leading-none">LORGAS</div>
+              <div class="font-heading font-semibold text-xs tracking-widest text-lorgas-energy uppercase mt-1.5">Electricidad y Gasfitería a Domicilio</div>
+              <div class="text-xs text-slate-300 mt-2">Providencia · San Miguel · Santiago y alrededores</div>
+            </div>
+          </div>
+          <div class="bg-lorgas-energy text-lorgas-navy font-heading font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl text-center">
+            REPARACIONES EN TERRENO<br/>
+            <span class="text-base">+56 9 2084 9193</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Firma de Correo + Guía Rápida + Estructura de Archivos -->
+      <div class="grid md:grid-cols-12 gap-6">
+        <!-- Firma de Correo -->
+        <div class="md:col-span-6 border border-slate-200 rounded-xl p-6 bg-lorgas-light space-y-3">
+          <span class="text-xs font-heading font-bold uppercase text-slate-500 block">Firma de Correo Corporativo (HTML 600 px)</span>
+          <div class="bg-white p-4 rounded-lg border border-slate-200 flex items-center gap-4">
+            <div class="pr-4 border-r-4 border-lorgas-energy">
+              <div class="font-heading font-extrabold text-lg text-lorgas-navy leading-none">LORGAS</div>
+              <div class="font-heading font-bold text-[9px] text-lorgas-water tracking-wider uppercase mt-1">Electricidad y Gasfitería</div>
+            </div>
+            <div class="text-xs text-lorgas-slate leading-relaxed">
+              <strong class="text-lorgas-navy text-sm block">Equipo Técnico LORGAS</strong>
+              <span class="text-lorgas-water font-semibold block">Instalación, Mantención y Obras</span>
+              <span>WhatsApp: <strong>+56 9 2084 9193</strong></span><br/>
+              <span>Web: <strong>lorgas.cl</strong> · Santiago, Chile</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist de Entregables del Directorio -->
+        <div class="md:col-span-6 border border-slate-200 rounded-xl p-6 bg-lorgas-light space-y-2">
+          <span class="text-xs font-heading font-bold uppercase text-slate-500 block">Paquete de Entregables Editables (`02_identidad_visual_y_activos`)</span>
+          <ul class="text-xs text-slate-700 space-y-1.5 pt-1">
+            <li>📁 <strong>01_Logotipos_Editables:</strong> Vectoriales originales (`.SVG`, `.AI`, `.EPS`, `.PDF`) y `.PNG` transparentes (positiva, negativa y 1 tinta).</li>
+            <li>📁 <strong>02_Manual_y_Guia_Rapida:</strong> Manual completo + Guía rápida ejecutiva de 1 página en PDF/HTML.</li>
+            <li>📁 <strong>03_Papeleria_Corporativa:</strong> Tarjeta de presentación (`9 × 5 cm`), Hoja membretada A4 y Orden de Trabajo / Cotización.</li>
+            <li>📁 <strong>04_Digital_y_Redes:</strong> Firma de correo `.HTML`, Portada Facebook (`820 × 312 px`) y Avatar WhatsApp Business.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Resumen Guía Rápida -->
+      <div class="rounded-xl bg-slate-900 text-slate-200 p-5 text-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <strong class="text-white font-heading uppercase block mb-1">Guía Rápida de Uso Gráfico (Resumen Ejecutivo):</strong>
+          1. Fondo claro → Logo positivo (`#0F172A`) · 2. Fondo oscuro/foto → Logo negativo blanco + overlay 75% · 3. Títulos en `Montserrat Bold`, textos en `Inter` · 4. Botones de acción en `#F59E0B` o `#0284C7`.
+        </div>
+        <span class="text-lorgas-energy font-heading font-bold shrink-0">LORGAS · lorgas.cl</span>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

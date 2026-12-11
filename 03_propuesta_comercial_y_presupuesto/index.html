@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://n8n.zbits.cl; script-src 'self';" />
+  <title>LORGAS | Electricidad y Gasfitería a Domicilio en Santiago</title>
+  <meta name="description" content="Instalación, mantención y obras de electricidad y gasfitería para hogares, comercios y empresas en Providencia, San Miguel, Santiago y alrededores." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lorgas.cl/" />
+
+  <!-- Favicon desde directorio img/ -->
+  <link rel="icon" type="image/svg+xml" href="img/favicon-lorgas.svg" />
+
+  <!-- Tipografías Oficiales (Montserrat + Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Hoja de Estilos Modular en css/ -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "LORGAS",
+    "url": "https://lorgas.cl",
+    "logo": "https://lorgas.cl/img/logo-lorgas-principal.svg",
+    "telephone": "+56920849193",
+    "areaServed": ["Providencia", "San Miguel", "Santiago"]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- COMPONENTE MODULAR: HEADER (cargado desde components/header.html) -->
+  <div id="site-header"></div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge-hero">Servicio Técnico en Terreno · Hogares y Empresas</span>
+          <h1>
+            Reparaciones e instalaciones de <span class="text-energy">Electricidad</span> y <span class="text-water">Gasfitería</span> a domicilio
+          </h1>
+          <p class="hero-lead">
+            Solucionamos fallas eléctricas, filtraciones, cambios de grifería, tableros y obras menores en terreno con diagnóstico claro y respuesta rápida en Santiago.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/56920849193?text=Hola%20LORGAS,%20necesito%20cotizar%20una%20reparaci%C3%B3n%20en%20terreno." target="_blank" rel="noopener noreferrer" class="btn btn-energy">
+              Cotizar por WhatsApp Ahora
+            </a>
+            <a href="#cotizar" class="btn btn-outline">
+              Enviar Requerimiento Web
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <strong>Atención Rápida</strong>
+              Coordinación en terreno
+            </div>
+            <div>
+              <strong>2 Especialidades</strong>
+              Electricidad y Gasfitería
+            </div>
+            <div>
+              <strong>Hogares y Pymes</strong>
+              Reparación y mantención
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario de Captura -->
+        <div class="lead-card" id="cotizar">
+          <h2>Solicita tu Evaluación</h2>
+          <p>Describe tu requerimiento y te respondemos a la brevedad con disponibilidad y presupuesto.</p>
+
+          <form id="leadForm">
+            <div class="form-group">
+              <label for="nombre">Nombre o Empresa *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Ej: Camila Soto / Local Providencia" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="telefono">WhatsApp / Teléfono *</label>
+                <input type="tel" id="telefono" name="telefono" required placeholder="+56 9 1234 5678" />
+              </div>
+              <div class="form-group">
+                <label for="comuna">Comuna *</label>
+                <select id="comuna" name="comuna" required>
+                  <option value="Providencia">Providencia</option>
+                  <option value="San Miguel">San Miguel</option>
+                  <option value="Santiago Centro">Santiago Centro</option>
+                  <option value="Ñuñoa">Ñuñoa</option>
+                  <option value="Otra comuna RM">Otra comuna Santiago</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="especialidad">Tipo de Servicio *</label>
+              <select id="especialidad" name="especialidad" required>
+                <option value="Electricidad - Reparación urgente">Electricidad — Reparación / Falla urgente</option>
+                <option value="Electricidad - Instalación / Mantención">Electricidad — Instalación / Tableros / Luminaria</option>
+                <option value="Gasfitería - Filtración / Urgencia">Gasfitería — Filtración / Destape / Urgencia</option>
+                <option value="Gasfitería - Grifería / Mantención">Gasfitería — Grifería / Sifones / Sanitarios</option>
+                <option value="Obra o Mantención Comercial">Obra / Mantención para Comercio o Empresa</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="detalle">Detalle breve del problema *</label>
+              <textarea id="detalle" name="detalle" rows="3" required placeholder="Ej: Corte en circuito de cocina y cambio de 2 enchufes..."></textarea>
+            </div>
+
+            <button type="submit" id="btnSubmit" class="btn btn-dark">
+              Enviar Solicitud de Cotización
+            </button>
+            <div id="formFeedback" class="feedback-box"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Soluciones Integrales</span>
+          <h2>Especialidades Técnicas en Terreno</h2>
+          <p>Atendemos requerimientos puntuales a domicilio, mantenciones preventivas y obras para departamentos, casas, locales comerciales y oficinas.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="service-card">
+            <div class="icon-box icon-energy">⚡</div>
+            <h3>Servicios de Electricidad</h3>
+            <p>Diagnóstico seguro y normalización de instalaciones domiciliarias y comerciales.</p>
+            <ul class="check-list">
+              <li><span class="check-energy">✓</span><span>Reparación de cortocircuitos, fallas de fase y reposición de suministro.</span></li>
+              <li><span class="check-energy">✓</span><span>Instalación y cambio de enchufes, interruptores y protecciones automáticas / diferenciales.</span></li>
+              <li><span class="check-energy">✓</span><span>Montaje de luminarias, focos LED, proyectores y circuitos dedicados.</span></li>
+              <li><span class="check-energy">✓</span><span>Mantención preventiva y revisión de tableros para comercios y oficinas.</span></li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-box icon-water">💧</div>
+            <h3>Servicios de Gasfitería</h3>
+            <p>Detección y solución limpia de filtraciones, redes de agua y artefactos sanitarios.</p>
+            <ul class="check-list">
+              <li><span class="check-water">✓</span><span>Reparación urgente de filtraciones de agua, fugas visibles y llaves de paso.</span></li>
+              <li><span class="check-water">✓</span><span>Cambio e instalación de grifería, monomandos, sifones y flexibles en baño y cocina.</span></li>
+              <li><span class="check-water">✓</span><span>Destape de desagües, renovación de sellos, fragüe y control de olores.</span></li>
+              <li><span class="check-water">✓</span><span>Instalación de artefactos sanitarios y mantención hidráulica para empresas.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Flujo de Atención</span>
+          <h2>Cómo Gestionamos tu Requerimiento</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="step-card">
+            <span class="step-num">01. Contacto Rápido</span>
+            <h3>Envías tu caso o foto</h3>
+            <p>Nos escribes por WhatsApp o completas el formulario indicando tu comuna y el problema.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02. Evaluación Clara</span>
+            <h3>Cotización y agenda</h3>
+            <p>Definimos alcance técnico, materiales requeridos y horario de visita en terreno.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03. Ejecución Limpia</span>
+            <h3>Solución verificada</h3>
+            <p>Realizamos la reparación u obra dejando el área ordenada y probada junto al cliente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cobertura -->
+    <section id="cobertura" class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div style="max-width: 640px;">
+            <span class="section-kicker" style="color: #F59E0B;">Zona de Atención</span>
+            <h2 style="font-size: 1.75rem; font-weight: 800; margin: 0.4rem 0;">Cobertura en Providencia, San Miguel, Santiago y alrededores</h2>
+            <p style="color: #CBD5E1; font-size: 0.95rem;">¿Necesitas resolver una falla hoy o programar una mantención para tu hogar o empresa? Contáctanos directo.</p>
+          </div>
+          <a href="https://wa.me/56920849193?text=Hola%20LORGAS,%20quisiera%20consultar%20disponibilidad%20para%20una%20visita." target="_blank" rel="noopener noreferrer" class="btn btn-energy">
+            Hablar por WhatsApp (+56 9 2084 9193)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- COMPONENTE MODULAR: FOOTER (cargado desde components/footer.html) -->
+  <div id="site-footer"></div>
+
+  <!-- Script Modular de Carga Segura y Webhook -->
+  <script src="js/app.js" defer></script>
+</body>
+</html>
