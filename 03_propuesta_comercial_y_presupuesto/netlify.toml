@@ -2,6 +2,12 @@
   publish = "."
   command = ""
 
+# Redirige automáticamente la raíz del dominio Netlify hacia la propuesta web principal
+[[redirects]]
+  from = "/"
+  to = "/03_propuesta_comercial_y_presupuesto/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -9,9 +15,3 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-    Content-Security-Policy = "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://n8n.zbits.cl; script-src 'self';"
-
-[[headers]]
-  for = "/components/*"
-  [headers.values]
-    Cache-Control = "public, max-age=300"
