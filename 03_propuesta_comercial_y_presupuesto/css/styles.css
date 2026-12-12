@@ -442,3 +442,50 @@ input:focus, select:focus, textarea:focus {
     transform: scale(1.04);
   }
 }
+/* =========================================================
+   BOTÓN FLOTANTE VOLVER ARRIBA
+   ========================================================= */
+.scroll-top-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background-color: #0F172A; /* Azul Noche */
+  color: #F59E0B;            /* Ámbar Energía */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, color 0.2s ease, visibility 0.25s;
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top-btn:hover,
+.scroll-top-btn:focus-visible {
+  background-color: #F59E0B;
+  color: #0F172A;
+  border-color: #F59E0B;
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .scroll-top-btn {
+    right: 1rem;
+    bottom: 1rem;
+    width: 42px;
+    height: 42px;
+  }
+}

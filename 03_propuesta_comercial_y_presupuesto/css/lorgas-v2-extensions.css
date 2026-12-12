@@ -1,0 +1,329 @@
+/* =========================================================
+   EXTENSIONES LORGAS v2.0 (SCROLL-DRIVEN, SERVICIOS INTERACTIVOS,
+   CARRUSEL INFINITO DE PROVEEDORES Y BOTÓN VOLVER ARRIBA)
+   ========================================================= */
+
+/* 1. Fondo Scroll-Driven */
+.scroll-bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #0F172A;
+}
+
+.scroll-bg-media {
+  position: absolute;
+  inset: -8% 0;
+  background-image: url("../img/bg-terreno-lorgas.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  will-change: transform, filter;
+  animation: lorgasScrollParallax linear both;
+  animation-timeline: scroll(root block);
+}
+
+.scroll-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.80) 0%,
+    rgba(15, 23, 42, 0.88) 45%,
+    rgba(15, 23, 42, 0.94) 100%
+  );
+}
+
+@keyframes lorgasScrollParallax {
+  0% {
+    transform: translate3d(0, -4%, 0) scale(1.04);
+    filter: blur(0px) brightness(0.95);
+  }
+  50% {
+    transform: translate3d(0, 0%, 0) scale(1.09);
+    filter: blur(1.5px) brightness(0.85);
+  }
+  100% {
+    transform: translate3d(0, 4%, 0) scale(1.14);
+    filter: blur(3px) brightness(0.75);
+  }
+}
+
+.hero.hero--with-scroll-bg {
+  background: transparent;
+}
+
+/* 2. Contraste de encabezado en #servicios sobre fondo oscuro */
+#servicios .section-header .section-kicker {
+  color: #F59E0B;
+}
+
+#servicios .section-header h2 {
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(15, 23, 42, 0.55);
+}
+
+#servicios .section-header p {
+  color: #CBD5E1;
+}
+
+/* 3. Pilar 3 (Obras Menores) e Ítems Clicables de Servicio */
+.icon-works {
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.check-works {
+  color: #059669;
+  font-weight: 700;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-item-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.35rem 0.45rem;
+  margin: -0.25rem -0.45rem;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.service-item-btn:hover,
+.service-item-btn:focus-visible {
+  background-color: #F1F5F9;
+  border-color: #CBD5E1;
+  transform: translateX(3px);
+  outline: none;
+}
+
+.service-card-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #E2E8F0;
+}
+
+.btn-card-water,
+.btn-card-energy,
+.btn-card-works {
+  width: 100%;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.btn-card-water {
+  background-color: #0284C7;
+  color: #FFFFFF;
+}
+
+.btn-card-energy {
+  background-color: #F59E0B;
+  color: #0F172A;
+}
+
+.btn-card-works {
+  background-color: #059669;
+  color: #FFFFFF;
+}
+
+.btn-card-water:hover,
+.btn-card-energy:hover,
+.btn-card-works:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Destello visual en el formulario cuando el usuario elige un servicio */
+.lead-card.is-highlighted {
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.55), 0 24px 40px -12px rgba(15, 23, 42, 0.45);
+  transition: box-shadow 0.35s ease;
+}
+
+#subcategoriaWrapper {
+  animation: fadeSlideIn 0.25s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0.4; transform: translateY(-4px); }
+  to   { opacity: 1;   transform: translateY(0); }
+}
+
+/* 4. Carrusel Infinito de Proveedores, Certificaciones y Plataformas */
+.partners-section {
+  background-color: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 3.5rem 0;
+  overflow: hidden;
+}
+
+.partners-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2.25rem auto;
+}
+
+.partners-header h2 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0.35rem 0 0.6rem 0;
+}
+
+.partners-header p {
+  color: #475569;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.marquee-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lorgasInfiniteMarquee 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.partner-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 0.9rem 1.35rem;
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  white-space: nowrap;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.partner-badge:hover {
+  border-color: #0284C7;
+  transform: translateY(-2px);
+}
+
+.partner-badge strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.2;
+}
+
+.partner-badge span {
+  display: block;
+  font-size: 0.78rem;
+  color: #64748B;
+  margin-top: 0.15rem;
+}
+
+@keyframes lorgasInfiniteMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* 5. Botón Flotante Volver Arriba */
+.scroll-top-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background-color: #0F172A;
+  color: #F59E0B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, color 0.2s ease, visibility 0.25s;
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top-btn:hover,
+.scroll-top-btn:focus-visible {
+  background-color: #F59E0B;
+  color: #0F172A;
+  border-color: #F59E0B;
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-bg-media {
+    animation: none;
+    transform: scale(1.04);
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .scroll-top-btn {
+    right: 1rem;
+    bottom: 1rem;
+    width: 42px;
+    height: 42px;
+  }
+}

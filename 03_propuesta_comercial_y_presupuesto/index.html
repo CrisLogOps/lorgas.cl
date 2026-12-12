@@ -19,6 +19,7 @@
 
   <!-- Hoja de Estilos Modular en css/ -->
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/lorgas-v2-extensions.css" />
 
   <!-- Schema.org LocalBusiness -->
   <script type="application/ld+json">
@@ -29,6 +30,9 @@
     "url": "https://lorgas.cl",
     "logo": "https://lorgas.cl/img/logo-lorgas-principal.svg",
     "telephone": "+56920849193",
+    "sameAs": [
+      "https://www.instagram.com/lorgas.cl/"
+    ],
     "areaServed": ["Providencia", "San Miguel", "Santiago"],
     "knowsAbout": [
       "Instalaciones sanitarias",
@@ -43,7 +47,7 @@
 </head>
 <body>
 
-  <!-- FONDO SCROLL-DRIVEN EN TERRENO (capa fija detrás del sitio) -->
+  <!-- FONDO SCROLL-DRIVEN EN TERRENO -->
   <div class="scroll-bg-stage" aria-hidden="true">
     <div class="scroll-bg-media"></div>
     <div class="scroll-bg-overlay"></div>
@@ -55,7 +59,6 @@
   <!-- CONTENIDO PRINCIPAL -->
   <main>
     <section class="hero hero--with-scroll-bg">
-      <!-- ... resto de tu código actual de .hero sin cambios ... -->
       <div class="container hero-grid">
         <div>
           <span class="badge-hero">Servicio Técnico en Terreno · Hogares y Empresas</span>
@@ -70,8 +73,8 @@
             <a href="https://wa.me/56920849193?text=Hola%20LORGAS,%20necesito%20cotizar%20un%20servicio%20t%C3%A9cnico%20en%20terreno." target="_blank" rel="noopener noreferrer" class="btn btn-energy">
               Cotizar por WhatsApp Ahora
             </a>
-            <a href="#cotizar" class="btn btn-outline">
-              Enviar Requerimiento Web
+            <a href="#servicios" class="btn btn-outline">
+              Explorar Servicios
             </a>
           </div>
 
@@ -86,20 +89,30 @@
             </div>
             <div>
               <strong>Respuesta Rápida</strong>
-              Diagnóstico y ejecución limpia
+              Registro automático y WhatsApp
             </div>
           </div>
         </div>
 
-        <!-- Formulario de Captura -->
+        <!-- Formulario de Captura con Cascada Área -> Subcategoría -> Registro n8n + WhatsApp -->
         <div class="lead-card" id="cotizar">
           <h2>Solicita tu Evaluación</h2>
-          <p>Indícanos el área y detalle de tu requerimiento para coordinar visita técnica o presupuesto.</p>
+          <p>Selecciona el área y subcategoría; registramos tu caso automáticamente y abrimos tu WhatsApp listo para enviar.</p>
 
           <form id="leadForm">
-            <div class="form-group">
-              <label for="nombre">Nombre o Empresa *</label>
-              <input type="text" id="nombre" name="nombre" required placeholder="Ej: Camila Soto / Local Providencia" />
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre o Empresa *</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Ej: Camila Soto / Local Providencia" />
+              </div>
+              <div class="form-group">
+                <label for="tipoCliente">Tipo de Cliente *</label>
+                <select id="tipoCliente" name="tipoCliente" required>
+                  <option value="Hogar / Particular">Hogar / Particular</option>
+                  <option value="Empresa / Comercio / Oficina">Empresa / Comercio / Oficina</option>
+                  <option value="Comunidad / Condominio">Comunidad / Condominio</option>
+                </select>
+              </div>
             </div>
 
             <div class="form-row">
@@ -114,103 +127,196 @@
                   <option value="San Miguel">San Miguel</option>
                   <option value="Santiago Centro">Santiago Centro</option>
                   <option value="Ñuñoa">Ñuñoa</option>
+                  <option value="Las Condes / Vitacura">Las Condes / Vitacura</option>
+                  <option value="La Florida / Macul">La Florida / Macul</option>
                   <option value="Otra comuna RM">Otra comuna Santiago</option>
                 </select>
               </div>
             </div>
 
+            <!-- Paso 1: Área Principal -->
             <div class="form-group">
-              <label for="especialidad">Área y Tipo de Servicio *</label>
-              <select id="especialidad" name="especialidad" required>
-                <optgroup label="1. Instalaciones Sanitarias y Gasfitería">
-                  <option value="Sanitaria - Gasfitería / Filtraciones / Destapes">Gasfitería, filtraciones o destapes</option>
-                  <option value="Sanitaria - Alcantarillado / Artefactos sanitarios">Alcantarillado e instalación de artefactos sanitarios</option>
-                  <option value="Sanitaria - Mantenciones e instalaciones">Mantenciones e instalaciones sanitarias</option>
-                  <option value="Sanitaria - Riego automático y jardines">Riego automático y jardines</option>
-                </optgroup>
-                <optgroup label="2. Servicios Eléctricos">
-                  <option value="Electricidad - Cortocircuitos / Fallas de fase / Suministros">Reparación de cortocircuitos, fallas de fase y suministros</option>
-                  <option value="Electricidad - Enchufes / Interruptores / Protecciones">Enchufes, interruptores y protecciones automáticas/diferenciales</option>
-                  <option value="Electricidad - Luminarias LED / Circuitos dedicados">Montaje de luminarias, focos LED, proyectos y circuitos dedicados</option>
-                  <option value="Electricidad - Mantención preventiva de tableros">Mantención preventiva y revisión de tableros (comercios/oficinas)</option>
-                </optgroup>
-                <optgroup label="3. Obras Menores y Seguridad">
-                  <option value="Obras - Ampliaciones / Cobertizos">Ampliaciones y cobertizos</option>
-                  <option value="Obras - Pisos / Pavimentos / Pinturas">Pisos, pavimentos y pinturas</option>
-                  <option value="Obras - Piscinas / Rejas y cierres">Piscinas, rejas y cierres perimetrales</option>
-                  <option value="Obras - Cámaras de seguridad">Instalación de cámaras de seguridad</option>
-                </optgroup>
+              <label for="areaServicio">1. Área de Servicio *</label>
+              <select id="areaServicio" name="areaServicio" required>
+                <option value="sanitaria">Instalaciones Sanitarias y Gasfitería</option>
+                <option value="electricidad">Servicios Eléctricos</option>
+                <option value="obras">Obras Menores y Seguridad</option>
+              </select>
+            </div>
+
+            <!-- Paso 2: Subcategoría Dinámica (se actualiza según Área o clic desde tarjeta) -->
+            <div class="form-group" id="subcategoriaWrapper">
+              <label for="subcategoria">2. Especialidad / Subcategoría *</label>
+              <select id="subcategoria" name="subcategoria" required>
+                <!-- Opciones pobladas dinámicamente desde js/app.js -->
               </select>
             </div>
 
             <div class="form-group">
-              <label for="detalle">Detalle breve del requerimiento *</label>
-              <textarea id="detalle" name="detalle" rows="3" required placeholder="Ej: Revisión de tablero eléctrico en oficina, destape de alcantarillado o instalación de cámaras..."></textarea>
+              <label for="detalle">3. Detalle breve del requerimiento *</label>
+              <textarea id="detalle" name="detalle" rows="3" required placeholder="Describe lo que necesitas reparar, mantener o construir en terreno..."></textarea>
             </div>
 
             <button type="submit" id="btnSubmit" class="btn btn-dark">
-              Enviar Solicitud de Cotización
+              Registrar y Enviar a WhatsApp
             </button>
-            <div id="formFeedback" class="feedback-box"></div>
+            <div id="formFeedback" class="feedback-box" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- Especialidades Ampliadas (3 Pilares) -->
+    <!-- Especialidades Ampliadas (3 Pilares con botones interactivos hacia el formulario) -->
     <section id="servicios" class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-kicker">Soluciones Integrales en Terreno</span>
           <h2>Nuestras 3 Áreas de Servicio Técnico</h2>
-          <p>Atendemos emergencias domiciliarias, mantenciones preventivas y ejecución de obras para hogares, comercios y empresas.</p>
+          <p>Selecciona cualquier servicio o área para pre-cargar tu requerimiento y enviarlo directo a WhatsApp.</p>
         </div>
 
         <div class="grid-3">
           <!-- Pilar 1: Instalaciones Sanitarias -->
           <article class="service-card">
-            <div class="icon-box icon-water">💧</div>
-            <h3>Instalaciones Sanitarias</h3>
-            <p>Redes hidráulicas, saneamiento, mantención preventiva y riego tecnificado para hogares y empresas.</p>
-            <ul class="check-list">
-              <li><span class="check-water">✓</span><span><strong>Gasfitería</strong> integral y reparación de fugas.</span></li>
-              <li><span class="check-water">✓</span><span><strong>Alcantarillado</strong> y redes de evacuación.</span></li>
-              <li><span class="check-water">✓</span><span><strong>Mantenciones</strong> sanitarias preventivas y correctivas.</span></li>
-              <li><span class="check-water">✓</span><span><strong>Instalaciones</strong> de redes de agua potable y desagüe.</span></li>
-              <li><span class="check-water">✓</span><span><strong>Destapes</strong> de ductos, cámaras y desagües.</span></li>
-              <li><span class="check-water">✓</span><span><strong>Artefactos sanitarios</strong> (instalación y recambio).</span></li>
-              <li><span class="check-water">✓</span><span><strong>Riego automático</strong> (programadores, válvulas y aspersores).</span></li>
-              <li><span class="check-water">✓</span><span><strong>Jardines</strong> (habilitación hidráulica y mantención de áreas verdes).</span></li>
-            </ul>
+            <div>
+              <div class="icon-box icon-water">💧</div>
+              <h3>Instalaciones Sanitarias</h3>
+              <p>Redes hidráulicas, saneamiento, mantención preventiva y riego tecnificado para hogares y empresas.</p>
+              <ul class="check-list">
+                <li>
+                  <button type="button" class="service-item-btn" data-area="sanitaria" data-sub="Gasfitería integral y reparación de fugas">
+                    <span class="check-water">✓</span><span><strong>Gasfitería</strong> integral y reparación de fugas.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="sanitaria" data-sub="Alcantarillado y redes de evacuación">
+                    <span class="check-water">✓</span><span><strong>Alcantarillado</strong> y redes de evacuación.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="sanitaria" data-sub="Mantenciones sanitarias preventivas y correctivas">
+                    <span class="check-water">✓</span><span><strong>Mantenciones</strong> sanitarias preventivas y correctivas.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="sanitaria" data-sub="Instalaciones de redes de agua potable y desagüe">
+                    <span class="check-water">✓</span><span><strong>Instalaciones</strong> de redes de agua potable y desagüe.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="sanitaria" data-sub="Destapes de ductos, cámaras y desagües">
+                    <span class="check-water">✓</span><span><strong>Destapes</strong> de ductos, cámaras y desagües.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="sanitaria" data-sub="Artefactos sanitarios (instalación y recambio)">
+                    <span class="check-water">✓</span><span><strong>Artefactos sanitarios</strong> (instalación y recambio).</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="sanitaria" data-sub="Riego automático (programadores, válvulas y aspersores)">
+                    <span class="check-water">✓</span><span><strong>Riego automático</strong> (programadores, válvulas y aspersores).</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="sanitaria" data-sub="Jardines (habilitación hidráulica y mantención)">
+                    <span class="check-water">✓</span><span><strong>Jardines</strong> (habilitación hidráulica y mantención de áreas verdes).</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div class="service-card-footer">
+              <button type="button" class="btn btn-card-water" data-area="sanitaria" data-sub="Gasfitería integral y reparación de fugas">
+                Cotizar Área Sanitaria &rarr;
+              </button>
+            </div>
           </article>
 
           <!-- Pilar 2: Servicios Eléctricos -->
           <article class="service-card">
-            <div class="icon-box icon-energy">⚡</div>
-            <h3>Servicios Eléctricos</h3>
-            <p>Diagnóstico seguro, normalización y continuidad operacional para instalaciones domiciliarias y comerciales.</p>
-            <ul class="check-list">
-              <li><span class="check-energy">✓</span><span><strong>Reparación de cortocircuitos</strong>, fallas de fase y reposición de suministros.</span></li>
-              <li><span class="check-energy">✓</span><span><strong>Instalación y cambio de enchufes</strong>, interruptores y protecciones automáticas / diferenciales.</span></li>
-              <li><span class="check-energy">✓</span><span><strong>Montaje de luminarias</strong>, focos LED, proyectos y circuitos dedicados.</span></li>
-              <li><span class="check-energy">✓</span><span><strong>Mantención preventiva y revisión de tableros</strong> para comercios y oficinas.</span></li>
-            </ul>
+            <div>
+              <div class="icon-box icon-energy">⚡</div>
+              <h3>Servicios Eléctricos</h3>
+              <p>Diagnóstico seguro, normalización y continuidad operacional para instalaciones domiciliarias y comerciales.</p>
+              <ul class="check-list">
+                <li>
+                  <button type="button" class="service-item-btn" data-area="electricidad" data-sub="Reparación de cortocircuitos, fallas de fase y reposición de suministros">
+                    <span class="check-energy">✓</span><span><strong>Reparación de cortocircuitos</strong>, fallas de fase y reposición de suministros.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="electricidad" data-sub="Instalación y cambio de enchufes, interruptores y protecciones">
+                    <span class="check-energy">✓</span><span><strong>Instalación y cambio de enchufes</strong>, interruptores y protecciones automáticas / diferenciales.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="electricidad" data-sub="Montaje de luminarias, focos LED, proyectos y circuitos dedicados">
+                    <span class="check-energy">✓</span><span><strong>Montaje de luminarias</strong>, focos LED, proyectos y circuitos dedicados.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="electricidad" data-sub="Mantención preventiva y revisión de tableros (comercios/oficinas)">
+                    <span class="check-energy">✓</span><span><strong>Mantención preventiva y revisión de tableros</strong> para comercios y oficinas.</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div class="service-card-footer">
+              <button type="button" class="btn btn-card-energy" data-area="electricidad" data-sub="Reparación de cortocircuitos, fallas de fase y reposición de suministros">
+                Cotizar Área Eléctrica &rarr;
+              </button>
+            </div>
           </article>
 
           <!-- Pilar 3: Obras Menores -->
           <article class="service-card">
-            <div class="icon-box icon-works">🏗️</div>
-            <h3>Obras Menores</h3>
-            <p>Construcción, terminaciones, habilitación exterior y seguridad perimetral ejecutadas en terreno.</p>
-            <ul class="check-list">
-              <li><span class="check-works">✓</span><span><strong>Ampliaciones</strong> estructurales y habilitación de espacios.</span></li>
-              <li><span class="check-works">✓</span><span><strong>Cobertizos</strong> metálicos, en madera y terrazas techadas.</span></li>
-              <li><span class="check-works">✓</span><span><strong>Pisos y pavimentos</strong> (radieres, cerámicas, porcelanatos y accesos).</span></li>
-              <li><span class="check-works">✓</span><span><strong>Pinturas</strong> interiores, exteriores y fachadas comerciales.</span></li>
-              <li><span class="check-works">✓</span><span><strong>Piscinas</strong> (construcción, reparación y equipamiento hidráulico).</span></li>
-              <li><span class="check-works">✓</span><span><strong>Rejas y cierres</strong> perimetrales para hogares y empresas.</span></li>
-              <li><span class="check-works">✓</span><span><strong>Cámaras de seguridad</strong> (instalación y configuración CCTV).</span></li>
-            </ul>
+            <div>
+              <div class="icon-box icon-works">🏗️</div>
+              <h3>Obras Menores</h3>
+              <p>Construcción, terminaciones, habilitación exterior y seguridad perimetral ejecutadas en terreno.</p>
+              <ul class="check-list">
+                <li>
+                  <button type="button" class="service-item-btn" data-area="obras" data-sub="Ampliaciones estructurales y habilitación de espacios">
+                    <span class="check-works">✓</span><span><strong>Ampliaciones</strong> estructurales y habilitación de espacios.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="obras" data-sub="Cobertizos metálicos, en madera y terrazas techadas">
+                    <span class="check-works">✓</span><span><strong>Cobertizos</strong> metálicos, en madera y terrazas techadas.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="obras" data-sub="Pisos y pavimentos (radieres, cerámicas, porcelanatos)">
+                    <span class="check-works">✓</span><span><strong>Pisos y pavimentos</strong> (radieres, cerámicas, porcelanatos y accesos).</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="obras" data-sub="Pinturas interiores, exteriores y fachadas comerciales">
+                    <span class="check-works">✓</span><span><strong>Pinturas</strong> interiores, exteriores y fachadas comerciales.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="obras" data-sub="Piscinas (construcción, reparación y equipamiento hidráulico)">
+                    <span class="check-works">✓</span><span><strong>Piscinas</strong> (construcción, reparación y equipamiento hidráulico).</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="obras" data-sub="Rejas y cierres perimetrales para hogares y empresas">
+                    <span class="check-works">✓</span><span><strong>Rejas y cierres</strong> perimetrales para hogares y empresas.</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="service-item-btn" data-area="obras" data-sub="Cámaras de seguridad (instalación y configuración CCTV)">
+                    <span class="check-works">✓</span><span><strong>Cámaras de seguridad</strong> (instalación y configuración CCTV).</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div class="service-card-footer">
+              <button type="button" class="btn btn-card-works" data-area="obras" data-sub="Ampliaciones estructurales y habilitación de espacios">
+                Cotizar Obras Menores &rarr;
+              </button>
+            </div>
           </article>
         </div>
       </div>
@@ -226,25 +332,27 @@
 
         <div class="grid-3">
           <div class="step-card">
-            <span class="step-num">01. Contacto Rápido</span>
-            <h3>Envías tu caso o foto</h3>
-            <p>Nos escribes por WhatsApp o completas el formulario indicando tu comuna y el área técnica requerida.</p>
+            <span class="step-num">01. Selección y Registro</span>
+            <h3>Eliges el servicio y envías</h3>
+            <p>Seleccionas el área y especialidad; nuestro sistema registra tu requerimiento y lo canaliza directo a WhatsApp.</p>
           </div>
           <div class="step-card">
             <span class="step-num">02. Evaluación Clara</span>
             <h3>Cotización y agenda</h3>
-            <p>Definimos alcance técnico, materiales requeridos y horario de visita en terreno para hogar o empresa.</p>
+            <p>Definimos alcance técnico, materiales requeridos y horario de visita en terreno para hogar, empresa o institución.</p>
           </div>
           <div class="step-card">
             <span class="step-num">03. Ejecución Limpia</span>
             <h3>Solución verificada</h3>
-            <p>Realizamos el trabajo en terreno dejando la instalación operativa, ordenada y probada junto al cliente.</p>
+            <p>Realizamos el trabajo bajo normativa vigente dejando la instalación operativa, ordenada y probada junto al cliente.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Cobertura -->
+
+
+    <!-- Cobertura (CTA Final) -->
     <section id="cobertura" class="section">
       <div class="container">
         <div class="cta-banner">
@@ -259,12 +367,212 @@
         </div>
       </div>
     </section>
+        <!-- CARRUSEL INFINITO: ESTÁNDARES, EQUIPAMIENTO Y PROVEEDORES DE REFERENCIA -->
+    <section id="respaldo" class="partners-section" aria-label="Estándares técnicos, marcas y plataformas con las que trabajamos">
+      <div class="container">
+        <div class="partners-header">
+          <span class="section-kicker">Respaldo Técnico &amp; Equipamiento</span>
+          <h2>Normativa, Marcas y Plataformas con las que Operamos</h2>
+          <p>Trabajamos con componentes certificados, estándares normativos vigentes y canales formales para hogares, empresas e instituciones.</p>
+        </div>
+      </div>
+
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          <!-- GRUPO A (Original) -->
+          <div class="marquee-group">
+            <!-- 1. Normativa SEC -->
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+                <path d="M17.5 7L10 17.5H16L14.5 25L22 14.5H16L17.5 7Z" fill="#D97706"/>
+              </svg>
+              <div>
+                <strong>Normativa SEC</strong>
+                <span>Instalaciones eléctricas seguras</span>
+              </div>
+            </div>
+
+            <!-- 2. Dahua Technology -->
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+                <circle cx="16" cy="16" r="6" stroke="#DC2626" stroke-width="2.2"/>
+                <circle cx="16" cy="16" r="2.2" fill="#DC2626"/>
+              </svg>
+              <div>
+                <strong>Dahua Technology</strong>
+                <span>Cámaras CCTV y seguridad</span>
+              </div>
+            </div>
+
+            <!-- 3. Mercado Público / ChileCompra -->
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+                <path d="M9 12H23L21.5 23H10.5L9 12Z" stroke="#0284C7" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M13 12V10C13 8.89543 13.8954 8 15 8H17C18.1046 8 19 8.89543 19 10V12" stroke="#0284C7" stroke-width="2"/>
+              </svg>
+              <div>
+                <strong>Mercado Público</strong>
+                <span>Atención empresas e instituciones</span>
+              </div>
+            </div>
+
+            <!-- 4. Schneider Electric / Legrand -->
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
+                <rect x="10" y="9" width="12" height="14" rx="2" stroke="#059669" stroke-width="2"/>
+                <line x1="13" y1="14" x2="19" y2="14" stroke="#059669" stroke-width="2"/>
+                <line x1="16" y1="14" x2="16" y2="19" stroke="#059669" stroke-width="2"/>
+              </svg>
+              <div>
+                <strong>Schneider / Legrand</strong>
+                <span>Tableros y protecciones</span>
+              </div>
+            </div>
+
+            <!-- 5. Hunter / Rain Bird -->
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+                <path d="M16 8C16 8 10.5 14.5 10.5 18.5C10.5 21.5376 12.9624 24 16 24C19.0376 24 21.5 21.5376 21.5 18.5C21.5 14.5 16 8 16 8Z" fill="#0284C7"/>
+              </svg>
+              <div>
+                <strong>Hunter / Rain Bird</strong>
+                <span>Riego automático y jardines</span>
+              </div>
+            </div>
+
+            <!-- 6. Tigre / Hoffens / Fanaloza -->
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+                <path d="M9 14H17V22M17 18H23" stroke="#334155" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>Tigre / Fanaloza</strong>
+                <span>Redes sanitarias y grifería</span>
+              </div>
+            </div>
+
+            <!-- 7. Facturación Electrónica SII -->
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+                <path d="M11 9H18L21 12V23H11V9Z" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="13.5" y1="15" x2="18.5" y2="15" stroke="#0F172A" stroke-width="1.8"/>
+                <line x1="13.5" y1="18.5" x2="17" y2="18.5" stroke="#0F172A" stroke-width="1.8"/>
+              </svg>
+              <div>
+                <strong>Factura Electrónica</strong>
+                <span>Respaldo formal para empresas</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- GRUPO B (Clon exacto para bucle infinito continuo sin cortes) -->
+          <div class="marquee-group" aria-hidden="true">
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+                <path d="M17.5 7L10 17.5H16L14.5 25L22 14.5H16L17.5 7Z" fill="#D97706"/>
+              </svg>
+              <div>
+                <strong>Normativa SEC</strong>
+                <span>Instalaciones eléctricas seguras</span>
+              </div>
+            </div>
+
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+                <circle cx="16" cy="16" r="6" stroke="#DC2626" stroke-width="2.2"/>
+                <circle cx="16" cy="16" r="2.2" fill="#DC2626"/>
+              </svg>
+              <div>
+                <strong>Dahua Technology</strong>
+                <span>Cámaras CCTV y seguridad</span>
+              </div>
+            </div>
+
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+                <path d="M9 12H23L21.5 23H10.5L9 12Z" stroke="#0284C7" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M13 12V10C13 8.89543 13.8954 8 15 8H17C18.1046 8 19 8.89543 19 10V12" stroke="#0284C7" stroke-width="2"/>
+              </svg>
+              <div>
+                <strong>Mercado Público</strong>
+                <span>Atención empresas e instituciones</span>
+              </div>
+            </div>
+
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
+                <rect x="10" y="9" width="12" height="14" rx="2" stroke="#059669" stroke-width="2"/>
+                <line x1="13" y1="14" x2="19" y2="14" stroke="#059669" stroke-width="2"/>
+                <line x1="16" y1="14" x2="16" y2="19" stroke="#059669" stroke-width="2"/>
+              </svg>
+              <div>
+                <strong>Schneider / Legrand</strong>
+                <span>Tableros y protecciones</span>
+              </div>
+            </div>
+
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+                <path d="M16 8C16 8 10.5 14.5 10.5 18.5C10.5 21.5376 12.9624 24 16 24C19.0376 24 21.5 21.5376 21.5 18.5C21.5 14.5 16 8 16 8Z" fill="#0284C7"/>
+              </svg>
+              <div>
+                <strong>Hunter / Rain Bird</strong>
+                <span>Riego automático y jardines</span>
+              </div>
+            </div>
+
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+                <path d="M9 14H17V22M17 18H23" stroke="#334155" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>Tigre / Fanaloza</strong>
+                <span>Redes sanitarias y grifería</span>
+              </div>
+            </div>
+
+            <div class="partner-badge">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect x="2" y="2" width="28" height="28" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+                <path d="M11 9H18L21 12V23H11V9Z" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="13.5" y1="15" x2="18.5" y2="15" stroke="#0F172A" stroke-width="1.8"/>
+                <line x1="13.5" y1="18.5" x2="17" y2="18.5" stroke="#0F172A" stroke-width="1.8"/>
+              </svg>
+              <div>
+                <strong>Factura Electrónica</strong>
+                <span>Respaldo formal para empresas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- COMPONENTE MODULAR: FOOTER (cargado desde components/footer.html) -->
   <div id="site-footer"></div>
 
-  <!-- Script Modular de Carga Segura y Webhook -->
+  <!-- BOTÓN FLOTANTE VOLVER ARRIBA -->
+  <button type="button" id="btnScrollTop" class="scroll-top-btn" aria-label="Volver arriba" title="Volver al inicio">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Script Modular de Carga Segura, Cascada de Servicios y Webhook n8n + WhatsApp -->
   <script src="js/app.js" defer></script>
 </body>
 </html>
