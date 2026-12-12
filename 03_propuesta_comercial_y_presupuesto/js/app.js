@@ -96,3 +96,39 @@
     initLeadForm();
   });
 })();
+
+// Fallback progresivo para efecto scroll-driven en navegadores sin soporte CSS animation-timeline
+(function initScrollBgFallback() {
+  const supportsScrollTimeline =
+    typeof CSS !== "undefined" &&
+    typeof CSS.supports === "function" &&
+    CSS.supports("animation-timeline: scroll()");
+
+  if (supportsScrollTimeline) return;
+
+  const mediaEl = document.querySelector(".scroll-bg-media");
+  if (!mediaEl) return;
+
+  let ticking = false;
+  const updateParallax = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+    const translateY = -4 + progress * 8; // de -4% a +4%
+    const scale = 1.04 + progress * 0.1;   // de 1.04 a 1.14
+    mediaEl.style.transform = `translate3d(0, ${translateY.toFixed(2)}%, 0) scale(${scale.toFixed(3)})`;
+    ticking = false;
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+
+  updateParallax();
+})();

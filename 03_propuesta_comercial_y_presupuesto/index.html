@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://n8n.zbits.cl; script-src 'self';" />
-  <title>LORGAS | Electricidad y Gasfitería a Domicilio en Santiago</title>
-  <meta name="description" content="Instalación, mantención y obras de electricidad y gasfitería para hogares, comercios y empresas en Providencia, San Miguel, Santiago y alrededores." />
+  <title>LORGAS | Instalaciones Sanitarias, Electricidad y Obras Menores en Santiago</title>
+  <meta name="description" content="Servicio técnico en terreno para hogares y empresas en Santiago: instalaciones sanitarias, gasfitería, electricidad, obras menores y cámaras de seguridad." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://lorgas.cl/" />
 
@@ -29,30 +29,45 @@
     "url": "https://lorgas.cl",
     "logo": "https://lorgas.cl/img/logo-lorgas-principal.svg",
     "telephone": "+56920849193",
-    "areaServed": ["Providencia", "San Miguel", "Santiago"]
+    "areaServed": ["Providencia", "San Miguel", "Santiago"],
+    "knowsAbout": [
+      "Instalaciones sanitarias",
+      "Gasfitería y alcantarillado",
+      "Riego automático y jardines",
+      "Servicios eléctricos domiciliarios y comerciales",
+      "Obras menores, ampliaciones y cobertizos",
+      "Piscinas, rejas y cámaras de seguridad"
+    ]
   }
   </script>
 </head>
 <body>
+
+  <!-- FONDO SCROLL-DRIVEN EN TERRENO (capa fija detrás del sitio) -->
+  <div class="scroll-bg-stage" aria-hidden="true">
+    <div class="scroll-bg-media"></div>
+    <div class="scroll-bg-overlay"></div>
+  </div>
 
   <!-- COMPONENTE MODULAR: HEADER (cargado desde components/header.html) -->
   <div id="site-header"></div>
 
   <!-- CONTENIDO PRINCIPAL -->
   <main>
-    <section class="hero">
+    <section class="hero hero--with-scroll-bg">
+      <!-- ... resto de tu código actual de .hero sin cambios ... -->
       <div class="container hero-grid">
         <div>
           <span class="badge-hero">Servicio Técnico en Terreno · Hogares y Empresas</span>
           <h1>
-            Reparaciones e instalaciones de <span class="text-energy">Electricidad</span> y <span class="text-water">Gasfitería</span> a domicilio
+            Soluciones integrales en <span class="text-water">Instalaciones Sanitarias</span>, <span class="text-energy">Electricidad</span> y Obras Menores
           </h1>
           <p class="hero-lead">
-            Solucionamos fallas eléctricas, filtraciones, cambios de grifería, tableros y obras menores en terreno con diagnóstico claro y respuesta rápida en Santiago.
+            Atención técnica en terreno para hogares, comercios y empresas en Santiago. Resolvemos emergencias, mantenciones preventivas, instalaciones y proyectos de obra con diagnóstico claro.
           </p>
 
           <div class="hero-actions">
-            <a href="https://wa.me/56920849193?text=Hola%20LORGAS,%20necesito%20cotizar%20una%20reparaci%C3%B3n%20en%20terreno." target="_blank" rel="noopener noreferrer" class="btn btn-energy">
+            <a href="https://wa.me/56920849193?text=Hola%20LORGAS,%20necesito%20cotizar%20un%20servicio%20t%C3%A9cnico%20en%20terreno." target="_blank" rel="noopener noreferrer" class="btn btn-energy">
               Cotizar por WhatsApp Ahora
             </a>
             <a href="#cotizar" class="btn btn-outline">
@@ -62,16 +77,16 @@
 
           <div class="hero-stats">
             <div>
-              <strong>Atención Rápida</strong>
-              Coordinación en terreno
+              <strong>Atención en Terreno</strong>
+              Hogares, comercios y oficinas
             </div>
             <div>
-              <strong>2 Especialidades</strong>
-              Electricidad y Gasfitería
+              <strong>3 Áreas Técnicas</strong>
+              Sanitaria, Electricidad y Obras
             </div>
             <div>
-              <strong>Hogares y Pymes</strong>
-              Reparación y mantención
+              <strong>Respuesta Rápida</strong>
+              Diagnóstico y ejecución limpia
             </div>
           </div>
         </div>
@@ -79,7 +94,7 @@
         <!-- Formulario de Captura -->
         <div class="lead-card" id="cotizar">
           <h2>Solicita tu Evaluación</h2>
-          <p>Describe tu requerimiento y te respondemos a la brevedad con disponibilidad y presupuesto.</p>
+          <p>Indícanos el área y detalle de tu requerimiento para coordinar visita técnica o presupuesto.</p>
 
           <form id="leadForm">
             <div class="form-group">
@@ -105,19 +120,32 @@
             </div>
 
             <div class="form-group">
-              <label for="especialidad">Tipo de Servicio *</label>
+              <label for="especialidad">Área y Tipo de Servicio *</label>
               <select id="especialidad" name="especialidad" required>
-                <option value="Electricidad - Reparación urgente">Electricidad — Reparación / Falla urgente</option>
-                <option value="Electricidad - Instalación / Mantención">Electricidad — Instalación / Tableros / Luminaria</option>
-                <option value="Gasfitería - Filtración / Urgencia">Gasfitería — Filtración / Destape / Urgencia</option>
-                <option value="Gasfitería - Grifería / Mantención">Gasfitería — Grifería / Sifones / Sanitarios</option>
-                <option value="Obra o Mantención Comercial">Obra / Mantención para Comercio o Empresa</option>
+                <optgroup label="1. Instalaciones Sanitarias y Gasfitería">
+                  <option value="Sanitaria - Gasfitería / Filtraciones / Destapes">Gasfitería, filtraciones o destapes</option>
+                  <option value="Sanitaria - Alcantarillado / Artefactos sanitarios">Alcantarillado e instalación de artefactos sanitarios</option>
+                  <option value="Sanitaria - Mantenciones e instalaciones">Mantenciones e instalaciones sanitarias</option>
+                  <option value="Sanitaria - Riego automático y jardines">Riego automático y jardines</option>
+                </optgroup>
+                <optgroup label="2. Servicios Eléctricos">
+                  <option value="Electricidad - Cortocircuitos / Fallas de fase / Suministros">Reparación de cortocircuitos, fallas de fase y suministros</option>
+                  <option value="Electricidad - Enchufes / Interruptores / Protecciones">Enchufes, interruptores y protecciones automáticas/diferenciales</option>
+                  <option value="Electricidad - Luminarias LED / Circuitos dedicados">Montaje de luminarias, focos LED, proyectos y circuitos dedicados</option>
+                  <option value="Electricidad - Mantención preventiva de tableros">Mantención preventiva y revisión de tableros (comercios/oficinas)</option>
+                </optgroup>
+                <optgroup label="3. Obras Menores y Seguridad">
+                  <option value="Obras - Ampliaciones / Cobertizos">Ampliaciones y cobertizos</option>
+                  <option value="Obras - Pisos / Pavimentos / Pinturas">Pisos, pavimentos y pinturas</option>
+                  <option value="Obras - Piscinas / Rejas y cierres">Piscinas, rejas y cierres perimetrales</option>
+                  <option value="Obras - Cámaras de seguridad">Instalación de cámaras de seguridad</option>
+                </optgroup>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="detalle">Detalle breve del problema *</label>
-              <textarea id="detalle" name="detalle" rows="3" required placeholder="Ej: Corte en circuito de cocina y cambio de 2 enchufes..."></textarea>
+              <label for="detalle">Detalle breve del requerimiento *</label>
+              <textarea id="detalle" name="detalle" rows="3" required placeholder="Ej: Revisión de tablero eléctrico en oficina, destape de alcantarillado o instalación de cámaras..."></textarea>
             </div>
 
             <button type="submit" id="btnSubmit" class="btn btn-dark">
@@ -129,37 +157,59 @@
       </div>
     </section>
 
-    <!-- Especialidades -->
+    <!-- Especialidades Ampliadas (3 Pilares) -->
     <section id="servicios" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Soluciones Integrales</span>
-          <h2>Especialidades Técnicas en Terreno</h2>
-          <p>Atendemos requerimientos puntuales a domicilio, mantenciones preventivas y obras para departamentos, casas, locales comerciales y oficinas.</p>
+          <span class="section-kicker">Soluciones Integrales en Terreno</span>
+          <h2>Nuestras 3 Áreas de Servicio Técnico</h2>
+          <p>Atendemos emergencias domiciliarias, mantenciones preventivas y ejecución de obras para hogares, comercios y empresas.</p>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
+          <!-- Pilar 1: Instalaciones Sanitarias -->
           <article class="service-card">
-            <div class="icon-box icon-energy">⚡</div>
-            <h3>Servicios de Electricidad</h3>
-            <p>Diagnóstico seguro y normalización de instalaciones domiciliarias y comerciales.</p>
+            <div class="icon-box icon-water">💧</div>
+            <h3>Instalaciones Sanitarias</h3>
+            <p>Redes hidráulicas, saneamiento, mantención preventiva y riego tecnificado para hogares y empresas.</p>
             <ul class="check-list">
-              <li><span class="check-energy">✓</span><span>Reparación de cortocircuitos, fallas de fase y reposición de suministro.</span></li>
-              <li><span class="check-energy">✓</span><span>Instalación y cambio de enchufes, interruptores y protecciones automáticas / diferenciales.</span></li>
-              <li><span class="check-energy">✓</span><span>Montaje de luminarias, focos LED, proyectores y circuitos dedicados.</span></li>
-              <li><span class="check-energy">✓</span><span>Mantención preventiva y revisión de tableros para comercios y oficinas.</span></li>
+              <li><span class="check-water">✓</span><span><strong>Gasfitería</strong> integral y reparación de fugas.</span></li>
+              <li><span class="check-water">✓</span><span><strong>Alcantarillado</strong> y redes de evacuación.</span></li>
+              <li><span class="check-water">✓</span><span><strong>Mantenciones</strong> sanitarias preventivas y correctivas.</span></li>
+              <li><span class="check-water">✓</span><span><strong>Instalaciones</strong> de redes de agua potable y desagüe.</span></li>
+              <li><span class="check-water">✓</span><span><strong>Destapes</strong> de ductos, cámaras y desagües.</span></li>
+              <li><span class="check-water">✓</span><span><strong>Artefactos sanitarios</strong> (instalación y recambio).</span></li>
+              <li><span class="check-water">✓</span><span><strong>Riego automático</strong> (programadores, válvulas y aspersores).</span></li>
+              <li><span class="check-water">✓</span><span><strong>Jardines</strong> (habilitación hidráulica y mantención de áreas verdes).</span></li>
             </ul>
           </article>
 
+          <!-- Pilar 2: Servicios Eléctricos -->
           <article class="service-card">
-            <div class="icon-box icon-water">💧</div>
-            <h3>Servicios de Gasfitería</h3>
-            <p>Detección y solución limpia de filtraciones, redes de agua y artefactos sanitarios.</p>
+            <div class="icon-box icon-energy">⚡</div>
+            <h3>Servicios Eléctricos</h3>
+            <p>Diagnóstico seguro, normalización y continuidad operacional para instalaciones domiciliarias y comerciales.</p>
             <ul class="check-list">
-              <li><span class="check-water">✓</span><span>Reparación urgente de filtraciones de agua, fugas visibles y llaves de paso.</span></li>
-              <li><span class="check-water">✓</span><span>Cambio e instalación de grifería, monomandos, sifones y flexibles en baño y cocina.</span></li>
-              <li><span class="check-water">✓</span><span>Destape de desagües, renovación de sellos, fragüe y control de olores.</span></li>
-              <li><span class="check-water">✓</span><span>Instalación de artefactos sanitarios y mantención hidráulica para empresas.</span></li>
+              <li><span class="check-energy">✓</span><span><strong>Reparación de cortocircuitos</strong>, fallas de fase y reposición de suministros.</span></li>
+              <li><span class="check-energy">✓</span><span><strong>Instalación y cambio de enchufes</strong>, interruptores y protecciones automáticas / diferenciales.</span></li>
+              <li><span class="check-energy">✓</span><span><strong>Montaje de luminarias</strong>, focos LED, proyectos y circuitos dedicados.</span></li>
+              <li><span class="check-energy">✓</span><span><strong>Mantención preventiva y revisión de tableros</strong> para comercios y oficinas.</span></li>
+            </ul>
+          </article>
+
+          <!-- Pilar 3: Obras Menores -->
+          <article class="service-card">
+            <div class="icon-box icon-works">🏗️</div>
+            <h3>Obras Menores</h3>
+            <p>Construcción, terminaciones, habilitación exterior y seguridad perimetral ejecutadas en terreno.</p>
+            <ul class="check-list">
+              <li><span class="check-works">✓</span><span><strong>Ampliaciones</strong> estructurales y habilitación de espacios.</span></li>
+              <li><span class="check-works">✓</span><span><strong>Cobertizos</strong> metálicos, en madera y terrazas techadas.</span></li>
+              <li><span class="check-works">✓</span><span><strong>Pisos y pavimentos</strong> (radieres, cerámicas, porcelanatos y accesos).</span></li>
+              <li><span class="check-works">✓</span><span><strong>Pinturas</strong> interiores, exteriores y fachadas comerciales.</span></li>
+              <li><span class="check-works">✓</span><span><strong>Piscinas</strong> (construcción, reparación y equipamiento hidráulico).</span></li>
+              <li><span class="check-works">✓</span><span><strong>Rejas y cierres</strong> perimetrales para hogares y empresas.</span></li>
+              <li><span class="check-works">✓</span><span><strong>Cámaras de seguridad</strong> (instalación y configuración CCTV).</span></li>
             </ul>
           </article>
         </div>
@@ -178,17 +228,17 @@
           <div class="step-card">
             <span class="step-num">01. Contacto Rápido</span>
             <h3>Envías tu caso o foto</h3>
-            <p>Nos escribes por WhatsApp o completas el formulario indicando tu comuna y el problema.</p>
+            <p>Nos escribes por WhatsApp o completas el formulario indicando tu comuna y el área técnica requerida.</p>
           </div>
           <div class="step-card">
             <span class="step-num">02. Evaluación Clara</span>
             <h3>Cotización y agenda</h3>
-            <p>Definimos alcance técnico, materiales requeridos y horario de visita en terreno.</p>
+            <p>Definimos alcance técnico, materiales requeridos y horario de visita en terreno para hogar o empresa.</p>
           </div>
           <div class="step-card">
             <span class="step-num">03. Ejecución Limpia</span>
             <h3>Solución verificada</h3>
-            <p>Realizamos la reparación u obra dejando el área ordenada y probada junto al cliente.</p>
+            <p>Realizamos el trabajo en terreno dejando la instalación operativa, ordenada y probada junto al cliente.</p>
           </div>
         </div>
       </div>
@@ -201,7 +251,7 @@
           <div style="max-width: 640px;">
             <span class="section-kicker" style="color: #F59E0B;">Zona de Atención</span>
             <h2 style="font-size: 1.75rem; font-weight: 800; margin: 0.4rem 0;">Cobertura en Providencia, San Miguel, Santiago y alrededores</h2>
-            <p style="color: #CBD5E1; font-size: 0.95rem;">¿Necesitas resolver una falla hoy o programar una mantención para tu hogar o empresa? Contáctanos directo.</p>
+            <p style="color: #CBD5E1; font-size: 0.95rem;">¿Necesitas resolver una emergencia sanitaria o eléctrica, o cotizar una obra menor para tu hogar o empresa? Contáctanos directo.</p>
           </div>
           <a href="https://wa.me/56920849193?text=Hola%20LORGAS,%20quisiera%20consultar%20disponibilidad%20para%20una%20visita." target="_blank" rel="noopener noreferrer" class="btn btn-energy">
             Hablar por WhatsApp (+56 9 2084 9193)

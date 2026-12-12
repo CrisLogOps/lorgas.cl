@@ -239,6 +239,21 @@ input:focus, select:focus, textarea:focus {
   text-align: center;
   display: none;
 }
+/* =========================================================
+   CONTRASTE DEL ENCABEZADO DE #servicios SOBRE FONDO OSCURO
+   ========================================================= */
+#servicios .section-header .section-kicker {
+  color: #F59E0B; /* Ámbar Energía */
+}
+
+#servicios .section-header h2 {
+  color: #FFFFFF; /* Blanco puro para "Nuestras 3 Áreas de Servicio Técnico" */
+  text-shadow: 0 2px 10px rgba(15, 23, 42, 0.55); /* Mejora lectura sobre la foto */
+}
+
+#servicios .section-header p {
+  color: #CBD5E1; /* Gris claro (Slate 300) para el párrafo descriptivo */
+}
 .feedback-ok { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; display: block; }
 .feedback-warn { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; display: block; }
 
@@ -282,6 +297,8 @@ input:focus, select:focus, textarea:focus {
   font-weight: 800;
   font-size: 1.25rem;
 }
+.icon-works { background: #ECFDF5; color: #059669; }
+.check-works { color: #059669; font-weight: 700; }
 .icon-energy { background: var(--color-energy-light); color: var(--color-energy); }
 .icon-water { background: var(--color-water-light); color: var(--color-water); }
 .service-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; }
@@ -360,4 +377,68 @@ input:focus, select:focus, textarea:focus {
   justify-content: space-between;
   gap: 1rem;
   font-size: 0.75rem;
+}
+/* =========================================================
+   EFECTO SCROLL-DRIVEN BACKGROUND (OBRA EN TERRENO LORGAS)
+   ========================================================= */
+.scroll-bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #0F172A;
+}
+
+.scroll-bg-media {
+  position: absolute;
+  inset: -8% 0;
+  background-image: url("../img/bg-terreno-lorgas.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  will-change: transform, filter;
+  /* Animación vinculada al scroll vertical del documento */
+  animation: lorgasScrollParallax linear both;
+  animation-timeline: scroll(root block);
+}
+
+/* Velo corporativo Azul Noche (#0F172A) para garantizar contraste y legibilidad */
+.scroll-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.80) 0%,
+    rgba(15, 23, 42, 0.88) 45%,
+    rgba(15, 23, 42, 0.94) 100%
+  );
+}
+
+@keyframes lorgasScrollParallax {
+  0% {
+    transform: translate3d(0, -4%, 0) scale(1.04);
+    filter: blur(0px) brightness(0.95);
+  }
+  50% {
+    transform: translate3d(0, 0%, 0) scale(1.09);
+    filter: blur(1.5px) brightness(0.85);
+  }
+  100% {
+    transform: translate3d(0, 4%, 0) scale(1.14);
+    filter: blur(3px) brightness(0.75);
+  }
+}
+
+/* Permite que el Hero deje traslucir la escena en terreno */
+.hero.hero--with-scroll-bg {
+  background: transparent;
+}
+
+/* Respeta la preferencia de movimiento reducido del usuario */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-bg-media {
+    animation: none;
+    transform: scale(1.04);
+  }
 }
